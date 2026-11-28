@@ -1,8 +1,10 @@
 __pycache__/
 *.py[cod]
-.venv/
+*.pyo
 venv/
+.venv/
+env/
 .env
-.DS_Store
 ranking.json
-
+.DS_Store
+Thumbs.db
