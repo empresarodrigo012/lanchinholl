@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17112b">
+  <title>Grupo do Lanchinho — Fuja do Barbeiro!</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="menuScreen" class="screen menu-screen hidden">
+      <div class="menu-art"></div>
+      <div class="menu-top">
+        <div class="brand">
+          <span class="brand-kicker">A RESENHA COMEÇOU</span>
+          <h1>GRUPO DO<br><em>LANCHINHO</em></h1>
+          <p> FUJA DO BARBEIRO! </p>
+        </div>
+        <div class="villain-card">
+          <span class="villain-eyebrow">O VILÃO DA HISTÓRIA</span>
+          <strong>O BARBEIRO<br><b>ESTÁ NA ÁREA!</b></strong>
+          <small>“Hoje o corte é... na corrida!”</small>
+        </div>
+      </div>
+      <div class="menu-bottom">
+        <div class="menu-actions">
+          <button class="wood-btn" data-panel="rankingPanel">🏆 Ranking</button>
+          <button class="wood-btn" data-panel="settingsPanel">⚙️ Configurações</button>
+          <button class="wood-btn" data-panel="howPanel">▶ Como jogar</button>
+        </div>
+        <button id="playBtn" class="play-btn">ESCOLHER PERSONAGEM <span>▶</span></button>
+        <div class="tagline">JUNTOS ATÉ O FINAL...<br><b>OU ATÉ O 3º ANO!</b></div>
+      </div>
+      <div class="panel hidden" id="rankingPanel">
+        <button class="close-panel">✕</button><h2>🏆 Ranking da Resenha</h2>
+        <ol id="rankingList"><li>Carregando...</li></ol>
+      </div>
+      <div class="panel hidden" id="settingsPanel">
+        <button class="close-panel">✕</button><h2>⚙️ Configurações</h2>
+        <label class="toggle-row">Som do jogo <input type="checkbox" id="soundToggle" checked></label>
+        <label class="toggle-row">Dificuldade
+          <select id="difficulty"><option value="normal">Resenha normal</option><option value="hard">Barbeiro ligeiro</option></select>
+        </label>
+      </div>
+      <div class="panel hidden" id="howPanel">
+        <button class="close-panel">✕</button><h2>📚 Como jogar</h2>
+        <p>Escolha seu personagem, fuja do barbeiro e faça a maior pontuação!</p>
+        <p><b>← →:</b> correr &nbsp; <b>Espaço / ↑:</b> pular</p>
+        <p>🪙 Pegue moedas, pule carteiras e caixas e não deixe o barbeiro alcançar você!</p>
+      </div>
+    </section>
+
+    <section id="selectScreen" class="screen select-screen">
+      <button class="back-btn" id="backMenu">← MENU</button>
+      <div class="select-brand"><span>GRUPO DO LANCHINHO</span><strong>FUJA DO BARBEIRO!</strong></div>
+      <h2>ESCOLHA SEU PERSONAGEM</h2>
+      <p class="subheading">Veja as caricaturas em pixel art, escolha seu aluno e fuja do barbeiro!</p>
+      <div class="character-grid" id="characterGrid"></div>
+      <button id="startGameBtn" class="play-btn start-btn" disabled>ENTRAR NA SALA ▶</button>
+    </section>
+
+    <section id="gameScreen" class="screen game-screen hidden">
+      <header class="hud">
+        <div><span class="hud-label">CORREDOR</span><strong id="hudCharacter">Xininho</strong></div>
+        <div><span class="hud-label">PONTOS</span><strong id="score">0000</strong></div>
+        <div><span class="hud-label">DISTÂNCIA</span><strong id="distance">0 m</strong></div>
+        <div><span class="hud-label">TEMPO</span><strong id="timer">00:00</strong></div>
+        <button id="pauseBtn" class="pause-btn">Ⅱ</button>
+      </header>
+      <div class="game-stage">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Fujo do barbeiro, jogo de plataforma na sala de aula"></canvas>
+        <div id="toast" class="toast hidden"></div>
+        <div id="pauseOverlay" class="game-overlay hidden"><h2>PAUSA NA RESENHA</h2><button id="resumeBtn" class="play-btn">CONTINUAR</button><button id="quitBtn" class="wood-btn">SAIR DO JOGO</button></div>
+        <div id="gameOverOverlay" class="game-overlay hidden">
+          <h2 id="endTitle">FIM DE JOGO!</h2><p id="endMessage">O barbeiro te alcançou!</p>
+          <div class="final-score">PONTUAÇÃO: <b id="finalScore">0</b></div>
+          <input id="playerName" maxlength="18" placeholder="Seu nome no ranking">
+          <button id="saveScoreBtn" class="play-btn">SALVAR NO RANKING</button>
+          <button id="playAgainBtn" class="wood-btn">JOGAR NOVAMENTE</button>
+          <button id="homeBtn" class="wood-btn">VOLTAR AO MENU</button>
+        </div>
+      </div>
+      <div class="mobile-controls">
+        <div class="dpad"><button data-dir="left">◀ CORRER</button><button data-dir="right">CORRER ▶</button></div>
+        <button id="jumpBtn" class="dash-btn">⬆<small>PULAR</small></button>
+      </div>
+      <footer class="game-tip">🪙 Colete moedas • ⬆ Pule os obstáculos • 💈 FUJA DO BARBEIRO!</footer>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='js/game.js') }}"></script>
+</body>
+</html>
